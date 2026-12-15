@@ -1,0 +1,29 @@
+version: 2
+
+project_name: fake-tls-secret-generator
+
+builds:
+  - id: ee-gen
+    main: ./cmd/ee-gen
+    binary: ee-gen
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+
+checksum:
+  name_template: "checksums.txt"
