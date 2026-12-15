@@ -1,0 +1,5 @@
+/ee-gen
+*.exe
+dist/
+.gocache/
+coverage.out
